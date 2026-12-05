@@ -76,3 +76,11 @@ API credentials and local database files are excluded from version control using
 Ambika M
 
 GitHub: https://github.com/Ambika-200
+
+## 📸 Application Screenshots
+
+### Home Page
+![AI Kitchen Assistant Home Page](screenshots/home.png)
+
+### AI-Generated Recipe Results
+![AI Recipe Results](screenshots/recipe-results.png)
