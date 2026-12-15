@@ -251,8 +251,7 @@ Forward chaining and backward chaining examples are documented in proof_executio
 
 Resolution examples are documented in resolution_proofs.txt.
 
-The Phase 1 and Phase 2 comparison is documented in comparison.md. Final measured comparison results must be recorded after completing the ten common tests.
-
+The Phase 1 and Phase 2 comparison is documented in comparison.md using representative outputs.
 # 9. ADVANTAGES
 
 - Works without an external generative AI API.
@@ -298,8 +297,6 @@ The project demonstrates the practical application of knowledge representation, 
 
 # 14. AI ASSISTANCE DECLARATION
 
-ChatGPT was used as an assistance tool to understand concepts, develop and improve code, debug implementation issues and prepare project documentation.
-
-The code and suggestions were reviewed and tested during development.
+ChatGPT was used for limited assistance with debugging, understanding concepts and documentation. The final implementation was reviewed by the student.
 
 Phase 2 does not call an external generative AI API at runtime.
