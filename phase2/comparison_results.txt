@@ -1,0 +1,2 @@
+| 1 | Simple fact | What ingredients are in tomato onion salad? | Tomato, onion, salt, lemon | Tomato, onion, olive oil, vinegar/lemon juice, salt and pepper (included in recipe collection) | Yes / Yes | Phase 1 |
+| 2 | Rule-based | Suggest a vegan lunch using tomato and onion | 3 recipes: Salad, Tomato Onion Sauté, Salsa | 1 recipe: Salad | Yes / Yes | Phase 1 |

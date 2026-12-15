@@ -1,0 +1,159 @@
+
+SMART KITCHEN ASSISTANT – PHASE 2
+RESOLUTION PROOFS
+
+Resolution works by converting rules into Conjunctive Normal Form (CNF),
+negating the goal, and resolving clauses until the empty clause is obtained.
+
+==================================================
+PROOF 1: Tomato Onion Salad is suitable for a vegan user
+==================================================
+
+Goal:
+dietary_compatible(tomato_onion_salad)
+
+Rule:
+food_preference(vegan) AND recipe_diet(X,vegan)
+-> dietary_compatible(X)
+
+CNF clause:
+C1:
+NOT food_preference(vegan)
+OR NOT recipe_diet(X,vegan)
+OR dietary_compatible(X)
+
+Known facts:
+C2: food_preference(vegan)
+C3: recipe_diet(tomato_onion_salad,vegan)
+
+Negated goal:
+C4: NOT dietary_compatible(tomato_onion_salad)
+
+Resolution:
+
+Step 1:
+Resolve C1 with C2.
+
+Result:
+C5:
+NOT recipe_diet(X,vegan)
+OR dietary_compatible(X)
+
+Step 2:
+Resolve C5 with C3.
+
+Substitution:
+X = tomato_onion_salad
+
+Result:
+C6:
+dietary_compatible(tomato_onion_salad)
+
+Step 3:
+Resolve C6 with C4.
+
+Result:
+Empty clause: {}
+
+Conclusion:
+The empty clause is obtained.
+Therefore, the original goal is proved.
+
+==================================================
+PROOF 2: Paneer Curry is incompatible with a vegan user
+==================================================
+
+Goal:
+dietary_incompatible(paneer_curry)
+
+Rule R16:
+food_preference(vegan) AND recipe_ingredient(X,paneer)
+-> dietary_incompatible(X)
+
+CNF clause:
+C1:
+NOT food_preference(vegan)
+OR NOT recipe_ingredient(X,paneer)
+OR dietary_incompatible(X)
+
+Known facts:
+C2: food_preference(vegan)
+C3: recipe_ingredient(paneer_curry,paneer)
+
+Negated goal:
+C4: NOT dietary_incompatible(paneer_curry)
+
+Resolution:
+
+Step 1:
+Resolve C1 with C2.
+
+Result:
+C5:
+NOT recipe_ingredient(X,paneer)
+OR dietary_incompatible(X)
+
+Step 2:
+Resolve C5 with C3.
+
+Substitution:
+X = paneer_curry
+
+Result:
+C6:
+dietary_incompatible(paneer_curry)
+
+Step 3:
+Resolve C6 with C4.
+
+Result:
+Empty clause: {}
+
+Conclusion:
+The empty clause is obtained.
+Therefore, Paneer Curry is incompatible with a vegan preference.
+
+==================================================
+PROOF 3: Tomato is an available ingredient
+==================================================
+
+Goal:
+ingredient_available(tomato)
+
+Rule:
+available_ingredient(X) -> ingredient_available(X)
+
+CNF clause:
+C1:
+NOT available_ingredient(X)
+OR ingredient_available(X)
+
+Known fact:
+C2: available_ingredient(tomato)
+
+Negated goal:
+C3: NOT ingredient_available(tomato)
+
+Resolution:
+
+Step 1:
+Resolve C1 with C2.
+
+Substitution:
+X = tomato
+
+Result:
+C4:
+ingredient_available(tomato)
+
+Step 2:
+Resolve C4 with C3.
+
+Result:
+Empty clause: {}
+
+Conclusion:
+The empty clause is obtained.
+Therefore, tomato is an available ingredient.
+
+END OF RESOLUTION PROOFS

@@ -1,0 +1,16 @@
+DIETARY VALIDATION TEST
+
+Recipe: Paneer Curry
+Preference: Vegan
+Available ingredients: tomato,onion,paneer
+Cooking time: 30 minutes
+Meal: Lunch
+
+Function: recipe_is_compatible()
+Actual result: False
+
+Reason:
+Recipe contains ingredients unsuitable for a vegan preference.
+
+Conclusion:
+Paneer Curry is correctly rejected for a vegan user.

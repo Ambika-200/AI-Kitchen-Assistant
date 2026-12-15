@@ -1,0 +1,23 @@
+PHASE 2 - PROOF RESULTS (CURRENT IMPLEMENTATION)
+
+Query 1: dietary_compatible(tomato_onion_salad)
+Forward: YES
+Backward: YES
+Rule: food_preference(vegan) AND recipe_diet(X,vegan) -> dietary_compatible(X)
+Substitution: X = tomato_onion_salad
+
+Query 2: dietary_compatible(paneer_curry)
+Forward: NO
+Backward: NO
+Reason: recipe_diet(paneer_curry,vegan) is not a fact.
+Known fact: recipe_diet(paneer_curry,vegetarian)
+
+Query 3: ingredient_available(tomato)
+Forward: NO (known forward-chaining matching bug)
+Backward: YES
+Rule: available_ingredient(X) -> ingredient_available(X)
+Substitution: X = tomato
+
+NOTE:
+Forward chaining currently selects only the first matching fact for a variable.
+The tomato result must be retested after correcting the matching logic.

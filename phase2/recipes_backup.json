@@ -1,0 +1,81 @@
+﻿
+{
+  "recipes": [
+    {
+      "name": "Paneer Curry",
+      "meal_types": ["Lunch", "Dinner"],
+      "prep_time": 10,
+      "cook_time": 20,
+      "total_time": 30,
+      "ingredients": ["paneer", "onion", "tomato", "oil", "ginger", "garlic", "spices"],
+      "missing_ingredients": [],
+      "steps": [
+        "Wash and prepare the vegetables.",
+        "Chop the onion and tomato.",
+        "Prepare the ginger and garlic.",
+        "Heat oil in a pan and cook the onion.",
+        "Add ginger, garlic, tomato and spices.",
+        "Cook until the tomato mixture forms a gravy.",
+        "Add paneer and simmer until heated through.",
+        "Serve hot."
+      ],
+      "assumptions": ["Cooking time is an initial estimate.", "Adjust spices to taste."],
+      "food_safety": ["Use fresh paneer stored according to package instructions.", "Refrigerate leftovers promptly."]
+    },
+    {
+      "name": "Tomato Onion Salad",
+      "meal_types": ["Breakfast", "Lunch", "Dinner", "Snacks"],
+      "prep_time": 5,
+      "cook_time": 0,
+      "total_time": 5,
+      "ingredients": ["tomato", "onion", "salt", "lemon"],
+      "missing_ingredients": [],
+      "steps": [
+        "Wash the tomato and lemon.",
+        "Peel and slice the onion.",
+        "Chop the tomato.",
+        "Mix the ingredients with salt and lemon juice.",
+        "Serve fresh."
+      ],
+      "assumptions": ["Salt and lemon are required ingredients."],
+      "food_safety": ["Wash vegetables before cutting.", "Serve immediately or refrigerate."]
+    },
+    {
+      "name": "Vegetable Salad",
+      "meal_types": ["Breakfast", "Lunch", "Dinner", "Snacks"],
+      "prep_time": 7,
+      "cook_time": 0,
+      "total_time": 7,
+      "ingredients": ["cucumber", "tomato", "carrot", "lemon", "salt"],
+      "missing_ingredients": [],
+      "steps": [
+        "Wash all vegetables thoroughly.",
+        "Peel and chop the carrot.",
+        "Chop cucumber and tomato.",
+        "Mix the vegetables.",
+        "Add lemon juice and salt.",
+        "Serve fresh."
+      ],
+      "assumptions": ["Salt and lemon are required ingredients."],
+      "food_safety": ["Wash vegetables thoroughly.", "Refrigerate if not serving immediately."]
+    },
+    {
+      "name": "Chickpea Salad",
+      "meal_types": ["Lunch", "Dinner", "Snacks"],
+      "prep_time": 10,
+      "cook_time": 0,
+      "total_time": 10,
+      "ingredients": ["cooked chickpeas", "onion", "tomato", "lemon", "salt"],
+      "missing_ingredients": [],
+      "steps": [
+        "Use properly cooked and cooled chickpeas.",
+        "Chop onion and tomato.",
+        "Combine chickpeas and vegetables.",
+        "Add lemon juice and salt.",
+        "Mix and serve."
+      ],
+      "assumptions": ["Chickpeas are already cooked."],
+      "food_safety": ["Do not use undercooked chickpeas.", "Keep cooked chickpeas refrigerated until preparation."]
+    }
+  ]
+}

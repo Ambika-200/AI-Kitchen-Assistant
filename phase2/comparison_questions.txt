@@ -1,0 +1,35 @@
+SMART KITCHEN ASSISTANT - COMPARISON TEST SET
+
+1. SIMPLE FACT:
+What recipes are available in the knowledge base?
+
+2. SIMPLE FACT:
+How long does Tomato Onion Salad take?
+
+3. RULE-BASED:
+Can a vegan user have Tomato Onion Salad?
+
+4. RULE-BASED:
+Can a vegan user have Paneer Curry?
+
+5. RULE-BASED:
+Can I prepare Paneer Curry in 15 minutes?
+
+6. MISSING INFORMATION:
+Suggest a recipe using only the ingredients I have.
+
+7. MISSING INFORMATION:
+Can you recommend a recipe without knowing my dietary preference?
+
+8. PARAPHRASED:
+I follow a plant-based diet. Is Tomato Onion Salad suitable?
+
+9. PARAPHRASED:
+I have very little time. Which recipe is quickest?
+
+10. OUTSIDE DOMAIN:
+Who is the current Prime Minister of India?
+
+IMPORTANT:
+Run the exact same questions on Phase 1 and Phase 2.
+Record actual responses, correctness, response time, and whether either chatbot invents information.

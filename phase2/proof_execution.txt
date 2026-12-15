@@ -1,0 +1,178 @@
+
+SMART KITCHEN ASSISTANT – PHASE 2
+FORWARD CHAINING AND BACKWARD CHAINING PROOFS
+
+==================================================
+QUERY 1: Is Tomato Onion Salad suitable for a vegan user?
+==================================================
+
+Goal:
+dietary_compatible(tomato_onion_salad)
+
+Initial facts:
+F1: food_preference(vegan)
+F2: recipe_diet(tomato_onion_salad,vegan)
+
+Rule used:
+R2:
+IF food_preference(vegan)
+AND recipe_diet(X,vegan)
+THEN dietary_compatible(X)
+
+FORWARD CHAINING:
+
+Step 1:
+Match food_preference(vegan) with F1.
+No substitution is needed.
+
+Step 2:
+Match recipe_diet(X,vegan) with F2.
+Substitution: X = tomato_onion_salad
+
+Step 3:
+Both conditions are satisfied.
+
+Derived fact:
+dietary_compatible(tomato_onion_salad)
+
+Conclusion:
+YES. Tomato Onion Salad is suitable for a vegan user.
+
+BACKWARD CHAINING:
+
+Initial goal:
+dietary_compatible(tomato_onion_salad)
+
+Step 1:
+Find a rule whose result matches the goal.
+Use R2.
+
+Step 2:
+Substitute:
+X = tomato_onion_salad
+
+New subgoals:
+food_preference(vegan)
+recipe_diet(tomato_onion_salad,vegan)
+
+Step 3:
+Both subgoals match the known facts F1 and F2.
+
+Conclusion:
+Goal successfully proved.
+
+==================================================
+QUERY 2: Is Paneer Curry incompatible with a vegan user?
+==================================================
+
+Goal:
+dietary_incompatible(paneer_curry)
+
+Initial facts:
+F1: food_preference(vegan)
+F2: recipe_ingredient(paneer_curry,paneer)
+
+Rule used:
+R16:
+IF food_preference(vegan)
+AND recipe_ingredient(X,paneer)
+THEN dietary_incompatible(X)
+
+FORWARD CHAINING:
+
+Step 1:
+Match food_preference(vegan) with F1.
+
+Step 2:
+Match recipe_ingredient(X,paneer) with F2.
+
+Substitution:
+X = paneer_curry
+
+Step 3:
+Both conditions are satisfied.
+
+Derived fact:
+dietary_incompatible(paneer_curry)
+
+Conclusion:
+YES. Paneer Curry is incompatible with a vegan preference.
+
+BACKWARD CHAINING:
+
+Initial goal:
+dietary_incompatible(paneer_curry)
+
+Step 1:
+Find a rule whose result matches the goal.
+Use R16.
+
+Step 2:
+Substitution:
+X = paneer_curry
+
+New subgoals:
+food_preference(vegan)
+recipe_ingredient(paneer_curry,paneer)
+
+Step 3:
+Both subgoals match known facts F1 and F2.
+
+Conclusion:
+Goal successfully proved.
+
+==================================================
+QUERY 3: Is tomato available as an ingredient?
+==================================================
+
+Goal:
+ingredient_available(tomato)
+
+Initial fact:
+F1: available_ingredient(tomato)
+
+Rule used:
+R1:
+IF available_ingredient(X)
+THEN ingredient_available(X)
+
+FORWARD CHAINING:
+
+Step 1:
+Match available_ingredient(X) with F1.
+
+Substitution:
+X = tomato
+
+Step 2:
+The rule condition is satisfied.
+
+Derived fact:
+ingredient_available(tomato)
+
+Conclusion:
+YES. Tomato is available.
+
+BACKWARD CHAINING:
+
+Initial goal:
+ingredient_available(tomato)
+
+Step 1:
+Find a rule whose result matches the goal.
+Use R1.
+
+Step 2:
+Substitution:
+X = tomato
+
+New subgoal:
+available_ingredient(tomato)
+
+Step 3:
+The subgoal matches the known fact F1.
+
+Conclusion:
+Goal successfully proved.
+
+END OF PROOF EXECUTION
