@@ -17,10 +17,10 @@ https://github.com/Ambika-200/AI-Kitchen-Assistant
 
 **Submitted by:**
 1. Name: Ambika M
-   USN: __________________
+   USN: 1RF25IS401
 
-2. Name: __________________
-   USN: __________________
+2. Name: Lavanya S
+   USN: 1RF25IS404
 
 **Submitted to:**  
 Department of Information Science and Engineering
@@ -122,6 +122,7 @@ The explanation module provides reasons for recipe recommendations, including di
 # 5. KNOWLEDGE REPRESENTATION
 
 The system represents information using facts and IF-THEN rules.
+The knowledge base contains 16 IF-THEN rules covering ingredient availability, dietary compatibility, cooking time, meal selection and recipe suitability.
 
 Examples of user facts:
 
@@ -197,13 +198,14 @@ dietary_compatible(tomato_onion_salad)
 
 The system finds the applicable rule and checks whether its conditions are satisfied by known facts.
 
+
 ## 6.4 Resolution
 
-Resolution is a logical proof technique that uses clauses in Conjunctive Normal Form.
+Resolution is a logical proof technique that uses clauses in Conjunctive Normal Form (CNF).
 
-The goal is negated and resolution is performed. If the empty clause is obtained, the original goal is proved.
+The system negates the goal and applies resolution to the available clauses. If the empty clause is obtained, the original goal is proved. For a negative query, the system documents the absence of a successful proof and uses the domain's explicit incompatibility evidence to explain the negative result.
 
-The three proof examples are documented separately in resolution_proofs.txt.
+The three proof examples, including the resolution steps and substitutions, are documented separately in `resolution_proofs.txt`.
 
 # 7. IMPLEMENTATION
 
