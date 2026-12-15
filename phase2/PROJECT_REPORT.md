@@ -1,5 +1,5 @@
-
 # SMART KITCHEN ASSISTANT
+
 ## PHASE 2 – OFFLINE RULE-BASED CHATBOT
 
 **Project Report**
@@ -16,11 +16,12 @@ https://github.com/Ambika-200/AI-Kitchen-Assistant
 **Academic Year:** 2026–2027
 
 **Submitted by:**
-1. Name: Ambika M
-   USN: 1RF25IS401
 
-2. Name: Lavanya S
-   USN: 1RF25IS404
+1. **Name:** Ambika M  
+   **USN:** 1RF25IS401
+
+2. **Name:** Lavanya S  
+   **USN:** 1RF25IS404
 
 **Submitted to:**  
 Department of Information Science and Engineering
@@ -35,7 +36,7 @@ The project was developed in two phases. Phase 1 uses the Gemini API to generate
 
 The Phase 2 system uses facts, IF-THEN rules, unification, forward chaining and backward chaining to derive conclusions. It also supports conversational interaction and explanations for recommendations.
 
-The main objective of Phase 2 is to demonstrate how an intelligent decision-making system can operate without depending on an external generative AI API.
+The main objective of Phase 2 is to demonstrate how an intelligent decision-making system can operate without depending on an external generative AI API at runtime.
 
 # 1. INTRODUCTION
 
@@ -90,16 +91,16 @@ The knowledge base contains recipe facts and logical rules.
 
 Example facts:
 
-recipe(tomato_onion_salad)
+`recipe(tomato_onion_salad)`
 
-recipe_diet(tomato_onion_salad,vegan)
+`recipe_diet(tomato_onion_salad,vegan)`
 
-recipe_time(tomato_onion_salad,5)
+`recipe_time(tomato_onion_salad,5)`
 
 Example rule:
 
-IF food_preference(vegan)
-AND recipe_diet(X,vegan)
+IF food_preference(vegan)  
+AND recipe_diet(X,vegan)  
 THEN dietary_compatible(X)
 
 ## 4.4 Inference Engine
@@ -107,6 +108,7 @@ THEN dietary_compatible(X)
 The inference engine applies logical reasoning to known facts and rules.
 
 It implements:
+
 - Unification
 - Forward chaining
 - Backward chaining
@@ -122,31 +124,32 @@ The explanation module provides reasons for recipe recommendations, including di
 # 5. KNOWLEDGE REPRESENTATION
 
 The system represents information using facts and IF-THEN rules.
+
 The knowledge base contains 16 IF-THEN rules covering ingredient availability, dietary compatibility, cooking time, meal selection and recipe suitability.
 
 Examples of user facts:
 
-available_ingredient(tomato)
+`available_ingredient(tomato)`
 
-available_ingredient(onion)
+`available_ingredient(onion)`
 
-food_preference(vegan)
+`food_preference(vegan)`
 
-cooking_time(15)
+`cooking_time(15)`
 
-selected_meal(lunch)
+`selected_meal(lunch)`
 
 Examples of recipe facts:
 
-recipe(tomato_onion_salad)
+`recipe(tomato_onion_salad)`
 
-recipe_diet(tomato_onion_salad,vegan)
+`recipe_diet(tomato_onion_salad,vegan)`
 
-recipe_ingredient(tomato_onion_salad,tomato)
+`recipe_ingredient(tomato_onion_salad,tomato)`
 
-recipe_time(tomato_onion_salad,5)
+`recipe_time(tomato_onion_salad,5)`
 
-The recipe information is stored locally in recipes.json.
+The recipe information is stored locally in `recipes.json`.
 
 The knowledge base also contains domain rules for ingredient availability, dietary compatibility, meal types and cooking time.
 
@@ -158,13 +161,13 @@ Unification matches two logical expressions by finding substitutions for variabl
 
 Example:
 
-recipe_diet(X,vegan)
+`recipe_diet(X,vegan)`
 
-recipe_diet(tomato_onion_salad,vegan)
+`recipe_diet(tomato_onion_salad,vegan)`
 
 Substitution:
 
-X = tomato_onion_salad
+`X = tomato_onion_salad`
 
 ## 6.2 Forward Chaining
 
@@ -174,19 +177,19 @@ Example:
 
 Known facts:
 
-food_preference(vegan)
+`food_preference(vegan)`
 
-recipe_diet(tomato_onion_salad,vegan)
+`recipe_diet(tomato_onion_salad,vegan)`
 
 Rule:
 
-IF food_preference(vegan)
-AND recipe_diet(X,vegan)
+IF food_preference(vegan)  
+AND recipe_diet(X,vegan)  
 THEN dietary_compatible(X)
 
 Derived fact:
 
-dietary_compatible(tomato_onion_salad)
+`dietary_compatible(tomato_onion_salad)`
 
 ## 6.3 Backward Chaining
 
@@ -194,18 +197,19 @@ Backward chaining starts with a goal and searches for rules that can prove it.
 
 Example goal:
 
-dietary_compatible(tomato_onion_salad)
+`dietary_compatible(tomato_onion_salad)`
 
 The system finds the applicable rule and checks whether its conditions are satisfied by known facts.
-
 
 ## 6.4 Resolution
 
 Resolution is a logical proof technique that uses clauses in Conjunctive Normal Form (CNF).
 
-The system negates the goal and applies resolution to the available clauses. If the empty clause is obtained, the original goal is proved. For a negative query, the system documents the absence of a successful proof and uses the domain's explicit incompatibility evidence to explain the negative result.
+The system negates the goal and applies resolution to the available clauses. If the empty clause is obtained, the original goal is proved.
 
-The three proof examples, including the resolution steps and substitutions, are documented separately in `resolution_proofs.txt`.
+For a negative query, the system documents the absence of a successful proof and uses the domain's explicit incompatibility evidence to explain the negative result.
+
+The resolution examples, including the resolution steps and substitutions, are documented separately in `resolution_proofs.txt`.
 
 # 7. IMPLEMENTATION
 
@@ -213,47 +217,50 @@ The project is implemented using Python and Streamlit.
 
 Important files:
 
-- app.py – Main Streamlit application.
-- knowledge_base.py – Stores facts and domain rules.
-- inference_engine.py – Implements unification and chaining.
-- intent_recognition.py – Identifies user intent.
-- dialogue_manager.py – Manages conversation context.
-- explanation.py – Generates explanations.
-- reasoning_service.py – Coordinates reasoning operations.
-- recipes.json – Stores local recipe information.
-- database.py – Handles local database operations.
-- tests/test_inference.py – Contains inference engine tests.
+- `app.py` – Main Streamlit application.
+- `knowledge_base.py` – Stores facts and domain rules.
+- `inference_engine.py` – Implements unification and chaining.
+- `intent_recognition.py` – Identifies user intent.
+- `dialogue_manager.py` – Manages conversation context.
+- `explanation.py` – Generates explanations.
+- `reasoning_service.py` – Coordinates reasoning operations.
+- `recipes.json` – Stores local recipe information.
+- `database.py` – Handles local database operations.
+- `tests/test_inference.py` – Contains inference engine tests.
 
 # 8. TESTING AND RESULTS
 
 The project includes automated tests for the inference engine.
 
-The latest recorded test result was:
+The previously recorded test result was:
 
-12 passed in 0.04 seconds.
+**12 passed in 0.04 seconds.**
 
 The chatbot was also used to demonstrate recipe recommendations based on ingredients, dietary preferences and cooking time.
 
 Example:
 
-Input:
+**Input:**
+
 - Ingredients: tomato, onion
 - Preference: Vegan
 - Cooking time: 15 minutes
 - Meal: Lunch
 
-Recommendation:
+**Recommendation:**
+
 Tomato Onion Salad
 
-Total preparation time: 5 minutes.
+**Total preparation time:** 5 minutes.
 
 The system displays ingredients, cooking instructions and an explanation for the recommendation.
 
-Forward chaining and backward chaining examples are documented in proof_execution.txt.
+Forward chaining and backward chaining examples are documented in `proof_execution.txt`.
 
-Resolution examples are documented in resolution_proofs.txt.
+Resolution examples are documented in `resolution_proofs.txt`.
 
-The Phase 1 and Phase 2 comparison is documented in comparison.md using representative outputs.
+The Phase 1 and Phase 2 comparison is documented in `comparison.md` using representative outputs. The comparison outputs are illustrative examples and are not presented as verbatim recorded response logs. Accuracy scores and response times are not claimed as measured experimental results.
+
 # 9. ADVANTAGES
 
 - Works without an external generative AI API.
@@ -299,6 +306,14 @@ The project demonstrates the practical application of knowledge representation, 
 
 # 14. AI ASSISTANCE DECLARATION
 
-ChatGPT was used for limited assistance with debugging, understanding concepts and documentation. The final implementation was reviewed by the student.
+ChatGPT was used for limited assistance with debugging, understanding concepts and documentation. The final implementation was reviewed by the students.
 
 Phase 2 does not call an external generative AI API at runtime.
+
+# SUPPORTING DOCUMENTS
+
+The following supporting documents are submitted along with this project report:
+
+1. `proof_execution.txt` – Forward chaining and backward chaining examples.
+2. `resolution_proofs.txt` – Resolution proof examples.
+3. `comparison.md` – Comparison of Phase 1 and Phase 2 using representative outputs.
