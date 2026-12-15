@@ -61,18 +61,26 @@ Both subgoals match the known facts F1 and F2.
 Conclusion:
 Goal successfully proved.
 
+
+
 ==================================================
-QUERY 2: Is Paneer Curry incompatible with a vegan user?
+QUERY 2: Is Paneer Curry suitable for a vegan user?
 ==================================================
 
 Goal:
-dietary_incompatible(paneer_curry)
+dietary_compatible(paneer_curry)
 
 Initial facts:
 F1: food_preference(vegan)
 F2: recipe_ingredient(paneer_curry,paneer)
 
-Rule used:
+Rules considered:
+
+R2:
+IF food_preference(vegan)
+AND recipe_diet(X,vegan)
+THEN dietary_compatible(X)
+
 R16:
 IF food_preference(vegan)
 AND recipe_ingredient(X,paneer)
@@ -84,28 +92,32 @@ Step 1:
 Match food_preference(vegan) with F1.
 
 Step 2:
-Match recipe_ingredient(X,paneer) with F2.
+R2 requires recipe_diet(paneer_curry,vegan).
+This fact is not present in the knowledge base.
+
+Therefore, R2 cannot derive:
+dietary_compatible(paneer_curry)
+
+Step 3:
+Apply R16 using F1 and F2.
 
 Substitution:
 X = paneer_curry
-
-Step 3:
-Both conditions are satisfied.
 
 Derived fact:
 dietary_incompatible(paneer_curry)
 
 Conclusion:
-YES. Paneer Curry is incompatible with a vegan preference.
+NO. Paneer Curry is not suitable for a vegan user.
 
 BACKWARD CHAINING:
 
 Initial goal:
-dietary_incompatible(paneer_curry)
+dietary_compatible(paneer_curry)
 
 Step 1:
 Find a rule whose result matches the goal.
-Use R16.
+Use R2.
 
 Step 2:
 Substitution:
@@ -113,13 +125,28 @@ X = paneer_curry
 
 New subgoals:
 food_preference(vegan)
-recipe_ingredient(paneer_curry,paneer)
+recipe_diet(paneer_curry,vegan)
 
 Step 3:
-Both subgoals match known facts F1 and F2.
+The first subgoal matches F1.
+The second subgoal cannot be found in the knowledge base.
 
-Conclusion:
-Goal successfully proved.
+Therefore, the goal cannot be proved.
+
+Step 4:
+Check the incompatibility rule R16.
+
+Its subgoals:
+food_preference(vegan)
+recipe_ingredient(paneer_curry,paneer)
+
+Both match F1 and F2.
+
+Derived fact:
+dietary_incompatible(paneer_curry)
+
+Final conclusion:
+NO. Paneer Curry is incompatible with a vegan preference.
 
 ==================================================
 QUERY 3: Is tomato available as an ingredient?
