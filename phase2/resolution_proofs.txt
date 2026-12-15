@@ -59,19 +59,72 @@ Conclusion:
 The empty clause is obtained.
 Therefore, the original goal is proved.
 
+
+
 ==================================================
-PROOF 2: Paneer Curry is incompatible with a vegan user
+PROOF 2: Paneer Curry is NOT suitable for a vegan user
 ==================================================
 
-Goal:
-dietary_incompatible(paneer_curry)
+Question:
+Is Paneer Curry suitable for a vegan user?
+
+Positive goal being tested:
+dietary_compatible(paneer_curry)
+
+Compatibility rule:
+food_preference(vegan) AND recipe_diet(X,vegan)
+-> dietary_compatible(X)
+
+CNF clause:
+C1:
+NOT food_preference(vegan)
+OR NOT recipe_diet(X,vegan)
+OR dietary_compatible(X)
+
+Known facts:
+C2: food_preference(vegan)
+C3: recipe_ingredient(paneer_curry,paneer)
+
+Negated goal:
+C4: NOT dietary_compatible(paneer_curry)
+
+Resolution attempt:
+
+Step 1:
+Resolve C1 with C2.
+
+Result:
+C5:
+NOT recipe_diet(X,vegan)
+OR dietary_compatible(X)
+
+Step 2:
+Try to resolve C5 with the known facts.
+
+There is no fact stating:
+recipe_diet(paneer_curry,vegan)
+
+Therefore, C5 cannot be resolved to derive:
+dietary_compatible(paneer_curry)
+
+Step 3:
+Try to resolve the remaining clauses with the negated goal C4.
+
+No positive clause dietary_compatible(paneer_curry) is derived.
+
+Result:
+The empty clause {} cannot be obtained.
+
+Therefore, the positive compatibility goal cannot be proved.
+
+Explicit incompatibility evidence:
 
 Rule R16:
 food_preference(vegan) AND recipe_ingredient(X,paneer)
 -> dietary_incompatible(X)
 
 CNF clause:
-C1:
+C6:
 NOT food_preference(vegan)
 OR NOT recipe_ingredient(X,paneer)
 OR dietary_incompatible(X)
@@ -80,38 +133,21 @@ Known facts:
 C2: food_preference(vegan)
 C3: recipe_ingredient(paneer_curry,paneer)
 
-Negated goal:
-C4: NOT dietary_incompatible(paneer_curry)
-
-Resolution:
-
-Step 1:
-Resolve C1 with C2.
-
-Result:
-C5:
-NOT recipe_ingredient(X,paneer)
-OR dietary_incompatible(X)
-
-Step 2:
-Resolve C5 with C3.
+Resolve C6 with C2 and C3.
 
 Substitution:
 X = paneer_curry
 
 Result:
-C6:
 dietary_incompatible(paneer_curry)
 
-Step 3:
-Resolve C6 with C4.
+Domain interpretation:
+For this chatbot's recipe knowledge base, a recipe explicitly identified as incompatible with the user's dietary preference is not considered suitable.
 
-Result:
-Empty clause: {}
+Final conclusion:
+Paneer Curry is NOT suitable for a vegan user.
 
-Conclusion:
-The empty clause is obtained.
-Therefore, Paneer Curry is incompatible with a vegan preference.
+The positive compatibility goal fails, no empty clause is obtained in its refutation attempt, and R16 derives explicit incompatibility evidence.
 
 ==================================================
 PROOF 3: Tomato is an available ingredient
